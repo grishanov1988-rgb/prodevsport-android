@@ -3560,6 +3560,16 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 .duel-mini.no{background:rgba(255,255,255,.1);color:var(--text)}
 .duel-mini:active{transform:scale(.94)}
 
+/* Веб-вход (Android/TWA) */
+.login-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:24px;text-align:center}
+.login-logo{font-size:56px;margin-bottom:10px}
+.login-box h2{margin:0 0 6px}
+.login-sub{opacity:.6;font-size:13px;margin:0 0 26px}
+.login-btn-box{margin:7px 0;min-height:44px}
+.login-btn-box iframe,.login-btn-box div[id^='gsi']{display:block;margin:0 auto}
+.login-hint{font-size:11px;opacity:.5;margin:20px 0 4px}
+.login-note{font-size:10.5px;opacity:.4;margin:0}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -3751,19 +3761,100 @@ var USER_NAME = (paramUserName && paramUserName !== 'undefined' && paramUserName
   ? String(paramUserName)
   : ([TG_USER.first_name, TG_USER.last_name].filter(Boolean).join(' ') || TG_USER.username || 'Участник');
 
+// Веб-сессия (Android/TWA): вход через Telegram-виджет или Google
+var WEB_SESSION = null;
+try { WEB_SESSION = JSON.parse(localStorage.getItem('tt_web_session') || 'null'); } catch (e) {}
+if ((!CHAT_ID || CHAT_ID === 'undefined' || CHAT_ID === 'null') && WEB_SESSION && WEB_SESSION.session) {
+  window.__WEB_SESSION = WEB_SESSION.session;
+  CHAT_ID = WEB_SESSION.chatId;
+  USER_NAME = WEB_SESSION.userName;
+}
+
 console.log("CHAT_ID:", CHAT_ID, "USER_NAME:", USER_NAME);
 
 function checkLaunch() {
   if (!CHAT_ID || CHAT_ID === 'undefined' || CHAT_ID === 'null') {
-    document.getElementById('initialLoader').innerHTML =
-      '<div class="error-box">' +
-        '<div class="icon">!</div>' +
-        '<h2>Приложение открыто не через кнопку</h2>' +
-        '<p>Отправьте боту <code>/start</code> и нажмите inline-кнопку в сообщении.</p>' +
-      '</div>';
+    showWebLogin_();
     return false;
   }
   return true;
+}
+
+/* Экран веб-входа: Telegram Login Widget + Google Identity */
+function showWebLogin_() {
+  var el = document.getElementById('initialLoader');
+  if (!el) return;
+  el.innerHTML =
+    '<div class="login-box">' +
+      '<div class="login-logo">\u26BD</div>' +
+      '<h2>\u0422\u0440\u0435\u0442\u0438\u0439 \u0422\u0430\u0439\u043C</h2>' +
+      '<p class="login-sub">\u041F\u0440\u043E\u0433\u043D\u043E\u0437\u044B \u043D\u0430 \u0444\u0443\u0442\u0431\u043E\u043B \u00B7 \u0440\u0435\u0439\u0442\u0438\u043D\u0433\u0438 \u00B7 \u0434\u0443\u044D\u043B\u0438</p>' +
+      '<div id="tgLoginBox" class="login-btn-box"></div>' +
+      (window.GOOGLE_CLIENT_ID ? '<div id="googleLoginBox" class="login-btn-box"></div>' : '') +
+      '<p class="login-hint">\u0412\u0445\u043E\u0434 \u0431\u0435\u0437 \u043F\u0430\u0440\u043E\u043B\u0435\u0439 \u2014 \u0447\u0435\u0440\u0435\u0437 Telegram \u0438\u043B\u0438 Google</p>' +
+      '<p class="login-note">\u0421 \u0442\u0435\u043C \u0436\u0435 \u043F\u0440\u043E\u0444\u0438\u043B\u0435\u043C, \u0447\u0442\u043E \u0438 \u0432 \u043C\u0438\u043D\u0438-\u043F\u0440\u0438\u043B\u043E\u0436\u0435\u043D\u0438\u0438 \u0432 Telegram</p>' +
+    '</div>';
+
+  // Telegram Login Widget
+  var cs = document.createElement('script');
+  cs.src = 'https://telegram.org/js/telegram-widget.js?22';
+  cs.setAttribute('data-telegram-login', String(window.BOT_USERNAME || 'devsport_bot').replace(/^@/, ''));
+  cs.setAttribute('data-size', 'large');
+  cs.setAttribute('data-onauth', 'onTelegramAuth(user)');
+  cs.async = true;
+  var tb = document.getElementById('tgLoginBox');
+  if (tb) tb.appendChild(cs);
+
+  // Google Identity Services
+  if (window.GOOGLE_CLIENT_ID) {
+    var gs = document.createElement('script');
+    gs.src = 'https://accounts.google.com/gsi/client';
+    gs.async = true;
+    gs.onload = function () {
+      try {
+        google.accounts.id.initialize({ client_id: window.GOOGLE_CLIENT_ID, callback: onGoogleCredential_ });
+        var gb = document.getElementById('googleLoginBox');
+        if (gb) google.accounts.id.renderButton(gb, { theme: 'filled_black', size: 'large', width: 240, text: 'signin_with' });
+      } catch (e) {}
+    };
+    document.head.appendChild(gs);
+  }
+}
+
+function onTelegramAuth(user) {
+  callServer('miniApp_loginWeb', { provider: 'telegram', auth: user })
+    .then(applyWebLogin_)
+    .catch(function (e) { webLoginError_(e.message || e); });
+}
+
+function onGoogleCredential_(resp) {
+  callServer('miniApp_loginWeb', { provider: 'google', credential: resp && resp.credential })
+    .then(applyWebLogin_)
+    .catch(function (e) { webLoginError_(e.message || e); });
+}
+
+function applyWebLogin_(res) {
+  if (!res || !res.ok) { webLoginError_((res && res.error) || 'Ошибка входа'); return; }
+  try { localStorage.setItem('tt_web_session', JSON.stringify({ session: res.session, chatId: res.chatId, userName: res.userName })); } catch (e) {}
+  window.__WEB_SESSION = res.session;
+  CHAT_ID = res.chatId;
+  USER_NAME = res.userName;
+  bootstrap();
+}
+
+function webLoginError_(msg) {
+  var el = document.getElementById('initialLoader');
+  if (el) el.innerHTML =
+    '<div class="error-box"><div class="icon">X</div><h2>Ошибка входа</h2><p>' +
+    escapeHtml(msg) + '</p>' +
+    '<button class="retry-btn" onclick="showWebLogin_()">Повторить</button></div>';
+}
+
+function webLogout_() {
+  haptic('medium');
+  try { localStorage.removeItem('tt_web_session'); } catch (e) {}
+  window.__WEB_SESSION = null;
+  setTimeout(function () { location.reload(); }, 200);
 }
 
 var STATE = {
@@ -4771,7 +4862,8 @@ function callServer(fn) {
       body: JSON.stringify({
         fn: fn,
         args: args,
-        initData: (tg && tg.initData) ? tg.initData : ''
+        initData: (tg && tg.initData) ? tg.initData : '',
+        webSession: window.__WEB_SESSION || ''
       })
     })
       .then(function (r) { return r.json(); })
@@ -7329,7 +7421,14 @@ function renderProfile(app) {
       '<span class="pf-quest-txt">Дуэли</span>' +
       '<span class="pf-quest-sub">Ставки XP на тур · банк победителю</span>' +
       '<span class="pf-quest-chev">›</span>' +
-    '</button>';
+    '</button>' +
+    (window.__WEB_SESSION ?
+      '<button class="pf-quest-row" onclick="webLogout_()">' +
+        '<span class="pf-quest-ico">🚪</span>' +
+        '<span class="pf-quest-txt">Выйти</span>' +
+        '<span class="pf-quest-sub">' + escapeHtml(USER_NAME) + '</span>' +
+        '<span class="pf-quest-chev">›</span>' +
+      '</button>' : '');
 
   // 🎮 Игровой блок — отдельная секция из 3 карточек
   var gameBlock =
@@ -7774,6 +7873,12 @@ function bootstrap() {
         .catch(function () {});
     })
     .catch(function(err) {
+      if (window.__WEB_SESSION) {
+        try { localStorage.removeItem('tt_web_session'); } catch (e) {}
+        window.__WEB_SESSION = null;
+        showWebLogin_();
+        return;
+      }
       $('#initialLoader').innerHTML =
         '<div class="error-box"><div class="icon">X</div><h2>Ошибка загрузки</h2><p>' +
         escapeHtml(err.message || err) + '</p></div>';

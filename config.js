@@ -29,6 +29,17 @@ const ADSGRAM_BLOCK_REWARDED = "63782";      // ← Rewarded Block ID
 const ADSGRAM_BLOCK_INTERSTITIAL = "63783";  // ← Interstitial Block ID
 
 window.ADSGRAM_BLOCK_REWARDED = window.ADSGRAM_BLOCK_REWARDED || ADSGRAM_BLOCK_REWARDED;
+
+// ============================================================
+//  🔐 ВХОД ЧЕРЕЗ GOOGLE (Android/TWA)
+//  OAuth 2.0 Client ID (тип «Web application») из Google Cloud Console:
+//  APIs & Services → Credentials → Create OAuth client ID.
+//  В «Authorized JavaScript origins» добавь домен приложения,
+//  например https://grishanov1988-rgb.github.io
+//  Пока пусто — кнопка Google на экране входа скрыта.
+// ============================================================
+const GOOGLE_CLIENT_ID = "";  // ← вставь Client ID, например "123456-xxxx.apps.googleusercontent.com"
+window.GOOGLE_CLIENT_ID = window.GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID;
 window.ADSGRAM_BLOCK_INTERSTITIAL = window.ADSGRAM_BLOCK_INTERSTITIAL || ADSGRAM_BLOCK_INTERSTITIAL;
 
 // ⚠️ Авто-показ межстраничной рекламы (при переключении вкладок).
