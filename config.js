@@ -38,7 +38,7 @@ window.ADSGRAM_BLOCK_REWARDED = window.ADSGRAM_BLOCK_REWARDED || ADSGRAM_BLOCK_R
 //  например https://grishanov1988-rgb.github.io
 //  Пока пусто — кнопка Google на экране входа скрыта.
 // ============================================================
-const GOOGLE_CLIENT_ID = "";  // ← вставь Client ID, например "123456-xxxx.apps.googleusercontent.com"
+const GOOGLE_CLIENT_ID = "1029780327665-j94aeon16sm1a9oq6e9nbou083ocfc31.apps.googleusercontent.com";  // ← вставь Client ID, например "123456-xxxx.apps.googleusercontent.com"
 window.GOOGLE_CLIENT_ID = window.GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID;
 window.ADSGRAM_BLOCK_INTERSTITIAL = window.ADSGRAM_BLOCK_INTERSTITIAL || ADSGRAM_BLOCK_INTERSTITIAL;
 
