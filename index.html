@@ -938,12 +938,13 @@ body.light .pred-verdict { background: rgba(29,26,18,.04); }
 }
 .nav-item {
   flex: 1;
-  padding: 6px 2px 8px;
+  padding: 13px 2px 15px;
   text-align: center;
   cursor: pointer;
   transition: color .18s;
   color: var(--hint);
-  font-size: 10px;
+  font-size: 12.5px;
+  letter-spacing: .3px;
   font-weight: var(--fw-med);
   position: relative;
   border-radius: 16px;
@@ -1550,10 +1551,15 @@ body.light .ach-badge { background: rgba(29,26,18,.04); }
 }
 .pf-game-card:active { transform: scale(.96); border-color: rgba(47,208,122,.6); box-shadow: var(--gold-glow); }
 .pf-game-ico {
-  font-size: 21px; line-height: 1;
+  width: 38px; height: 38px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(47,208,122,.13);
+  border: 1px solid rgba(47,208,122,.32);
+  color: #5bd98f;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,.4));
-  animation: sbox-float 3.2s ease-in-out infinite;
   position: relative; z-index: 1;
+  margin: 0 auto;
 }
 .pf-game-card:nth-child(2) .pf-game-ico { animation-delay: .5s; }
 .pf-game-card:nth-child(3) .pf-game-ico { animation-delay: 1s; }
@@ -3208,7 +3214,7 @@ body.light .battle-timeline { background: rgba(29,26,18,.04); }
 
 /* --- 🔥 Стрик входа и достижения --- */
 .pf-streak{display:flex;align-items:center;gap:10px;margin:8px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(120deg,rgba(47,208,122,.12),rgba(10,14,11,.35));border:1px solid rgba(47,208,122,.26)}
-.pf-streak-flame{font-size:17px}
+.pf-streak-flame{width:20px;height:20px;color:#ffd166;flex-shrink:0}
 .pf-streak-txt{flex:1;font-size:12.5px}
 .pf-streak-txt b{color:var(--accent)}
 .pf-streak-hint{font-size:10.5px;color:var(--hint);font-weight:600}
@@ -3239,7 +3245,9 @@ body.light .battle-timeline { background: rgba(29,26,18,.04); }
 /* 🎯 Строка «Задания» */
 .pf-quest-row{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:10px 14px;border-radius:13px;background:linear-gradient(120deg,rgba(47,208,122,.13),rgba(10,14,11,.35));border:1px solid rgba(47,208,122,.3);color:var(--text);font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:left}
 .pf-quest-row:active{transform:scale(.97);border-color:rgba(47,208,122,.6);box-shadow:0 0 14px rgba(47,208,122,.22)}
-.pf-quest-ico{font-size:20px}
+.icn{display:inline-flex;align-items:center;justify-content:center}
+.icn svg{width:100%;height:100%;display:block}
+.pf-quest-ico{width:34px;height:34px;flex-shrink:0;padding:7px;border-radius:11px;background:rgba(47,208,122,.13);border:1px solid rgba(47,208,122,.3);color:#5bd98f}
 .pf-quest-txt{font-weight:800;font-size:13px}
 .pf-quest-sub{flex:1;font-size:10.5px;color:var(--hint);text-align:right}
 .pf-quest-chev{font-size:16px;color:var(--accent);font-weight:800}
@@ -3562,7 +3570,8 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 
 /* Веб-вход (Android/TWA) */
 .login-box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;padding:24px;text-align:center}
-.login-logo{font-size:56px;margin-bottom:10px}
+.theme-icn{width:20px;height:20px;display:inline-flex}
+.login-logo{width:76px;height:76px;margin:0 auto 12px;color:#5bd98f;filter:drop-shadow(0 0 22px rgba(47,208,122,.45))}
 .login-box h2{margin:0 0 6px}
 .login-sub{opacity:.6;font-size:13px;margin:0 0 26px}
 .login-btn-box{margin:7px 0;min-height:44px}
@@ -3593,28 +3602,23 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 <div class="nav" id="nav" style="display:none">
 
   <div class="nav-item" data-tab="rating">
-    <span class="ico"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="navgold" x1="9" y1="4" x2="23" y2="18"><stop offset="0" stop-color="#8ff2bd"/><stop offset=".5" stop-color="#2fd07a"/><stop offset="1" stop-color="#0f7a47"/></linearGradient></defs><path d="M9.5 6.5 C5.8 6.5 4 10 5.6 13 C6.9 15.4 9.3 16.3 11.2 15.6" stroke="url(#navgold)" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M22.5 6.5 C26.2 6.5 28 10 26.4 13 C25.1 15.4 22.7 16.3 20.8 15.6" stroke="url(#navgold)" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M9.5 4.5 H22.5 V10 C22.5 14.8 20.2 17.6 16 17.6 C11.8 17.6 9.5 14.8 9.5 10 Z" fill="url(#navgold)"/><ellipse cx="13" cy="8.6" rx="1.7" ry="4" fill="#ffffff" opacity=".4" transform="rotate(-14 13 8.6)"/><path d="M13.9 17.6 H18.1 L18.9 21.8 H13.1 Z" fill="url(#navgold)"/><path d="M12 21.8 H20 L21.3 25.4 H10.7 Z" fill="#33302a"/><circle cx="25.3" cy="24.8" r="4.7" fill="#f5f6f8" stroke="#2e3238" stroke-width="1.03"/><path d="M25.3 22.22 l1.97 1.41 -0.75 2.35 h-2.44 l-0.75 -2.35 z" fill="#22252b"/><circle cx="21.91" cy="25.65" r="1.03" fill="#22252b"/><circle cx="28.50" cy="27.24" r="1.03" fill="#22252b"/></svg></span>
     <span class="nav-label">Рейтинг</span>
   </div>
 
   <div class="nav-item" data-tab="matches">
-    <span class="ico"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 7 V25 M27 7 V25 M5 7 H27" stroke="#e8ecf2" stroke-width="2.1" stroke-linecap="round"/><path d="M9.5 7 V25 M14 7 V25 M18.5 7 V25 M23 7 V25" stroke="#9aa3b2" stroke-width="0.8" opacity=".5"/><path d="M5 12 H27 M5 17 H27 M5 22 H27" stroke="#9aa3b2" stroke-width="0.8" opacity=".5"/><path d="M5 7 V2.8" stroke="#c9d2de" stroke-width="1.4" stroke-linecap="round"/><path d="M5 2.8 L10 4.1 L5 5.6 Z" fill="#e5703c"/><circle cx="25.2" cy="11" r="4.7" fill="#f5f6f8" stroke="#2e3238" stroke-width="1.03"/><path d="M25.2 8.42 l1.97 1.41 -0.75 2.35 h-2.44 l-0.75 -2.35 z" fill="#22252b"/><circle cx="21.81" cy="11.85" r="1.03" fill="#22252b"/><circle cx="28.40" cy="13.44" r="1.03" fill="#22252b"/></svg></span>
     <span class="nav-label">Матчи</span>
     <span class="nav-dot"></span>
   </div>
 
   <div class="nav-item" data-tab="predictions">
-    <span class="ico"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="24" height="24" rx="3.2" fill="#2f9e5e" stroke="#1c6b3e" stroke-width="1.2"/><line x1="4" y1="16" x2="28" y2="16" stroke="#e8f5ec" stroke-width="1" opacity=".85"/><circle cx="16" cy="16" r="4.2" stroke="#e8f5ec" stroke-width="1" fill="none" opacity=".85"/><rect x="4" y="10" width="4.5" height="12" fill="none" stroke="#e8f5ec" stroke-width="1" opacity=".85"/><rect x="23.5" y="10" width="4.5" height="12" fill="none" stroke="#e8f5ec" stroke-width="1" opacity=".85"/><path d="M9 23 L14.5 14" stroke="#7ff0b4" stroke-width="1.9" stroke-linecap="round"/><path d="M14.5 14 l-2.9 0.4 M14.5 14 l0.2 3" stroke="#7ff0b4" stroke-width="1.9" stroke-linecap="round"/><circle cx="24.6" cy="24.2" r="3.4" fill="#f5f6f8" stroke="#2e3238" stroke-width="0.75"/><path d="M24.6 22.33 l1.43 1.02 -0.54 1.7 h-1.77 l-0.54 -1.7 z" fill="#22252b"/><circle cx="22.15" cy="24.81" r="0.75" fill="#22252b"/><circle cx="26.91" cy="26.07" r="0.75" fill="#22252b"/></svg></span>
     <span class="nav-label">Прогнозы</span>
   </div>
 
   <div class="nav-item" data-tab="shop">
-    <span class="ico"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 11 V8.5 A2.5 2.5 0 0 1 7 6 H25 A2.5 2.5 0 0 1 27.5 8.5 V11 Z" fill="#d94f59"/><path d="M4.5 11 a2.75 2.75 0 0 0 5.5 0 a2.75 2.75 0 0 0 5.5 0 a2.75 2.75 0 0 0 5.5 0 a2.75 2.75 0 0 0 5.5 0" fill="#f2f4f7"/><rect x="6.5" y="11" width="19" height="15" rx="1" fill="#333945"/><rect x="10" y="14.5" width="12" height="11.5" rx="1" fill="#59637a"/><line x1="16" y1="14.5" x2="16" y2="26" stroke="#333945" stroke-width="1"/><circle cx="26" cy="4.4" r="2.9" fill="#e0535c"/><path d="M26 7.2 l-1 1.3 h2 z" fill="#e0536c"/><path d="M26 8.5 V11" stroke="#c9d2de" stroke-width="0.9"/><circle cx="25.6" cy="26.2" r="3.1" fill="#f5f6f8" stroke="#2e3238" stroke-width="0.68"/><path d="M25.6 24.50 l1.30 0.93 -0.50 1.55 h-1.61 l-0.50 -1.55 z" fill="#22252b"/><circle cx="23.37" cy="26.76" r="0.68" fill="#22252b"/><circle cx="27.71" cy="27.91" r="0.68" fill="#22252b"/></svg></span>
     <span class="nav-label">Магазин</span>
   </div>
 
   <div class="nav-item" data-tab="profile">
-    <span class="ico"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="13.4" r="5.2" fill="#f2c79b"/><path d="M10.4 12.6 a5.6 5.6 0 0 1 11.2 0 z" fill="#33518f"/><rect x="9.4" y="11.9" width="13.2" height="2.2" rx="1.1" fill="#2a4479"/><path d="M6.5 28 C6.5 22.2 10.6 19.6 16 19.6 C21.4 19.6 25.5 22.2 25.5 28 Z" fill="#3a66b3"/><path d="M13.8 19.8 L16 22.4 L18.2 19.8" stroke="#dfe6f2" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg></span>
     <span class="nav-label">Профиль</span>
   </div>
 
@@ -3786,7 +3790,7 @@ function showWebLogin_() {
   if (!el) return;
   el.innerHTML =
     '<div class="login-box">' +
-      '<div class="login-logo">\u26BD</div>' +
+      '<div class="login-logo">' + icon_('ball') + '</div>' +
       '<h2>\u0422\u0440\u0435\u0442\u0438\u0439 \u0422\u0430\u0439\u043C</h2>' +
       '<p class="login-sub">\u041F\u0440\u043E\u0433\u043D\u043E\u0437\u044B \u043D\u0430 \u0444\u0443\u0442\u0431\u043E\u043B \u00B7 \u0440\u0435\u0439\u0442\u0438\u043D\u0433\u0438 \u00B7 \u0434\u0443\u044D\u043B\u0438</p>' +
       '<div id="tgLoginBox" class="login-btn-box"></div>' +
@@ -3855,6 +3859,34 @@ function webLogout_() {
   try { localStorage.removeItem('tt_web_session'); } catch (e) {}
   window.__WEB_SESSION = null;
   setTimeout(function () { location.reload(); }, 200);
+}
+
+
+/* ============================================================
+   SVG-ИКОНКИ — единый линейный стиль (currentColor, stroke 1.8)
+   ============================================================ */
+var ICONS_ = {
+  clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5 V3 h6 v1.5"/><path d="M9 10.5 l2 2 4-4.5"/><path d="M9 16.5 h6"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+  duel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 20.5 L15.5 5"/><path d="M15.5 5 l-4.2 1.3 v4.8 l4.2 -1.3"/><path d="M18.5 20.5 L8.5 5"/><path d="M8.5 5 l4.2 1.3 v4.8 l-4.2 -1.3"/></svg>',
+  exit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="2"/><rect x="8" y="3" width="11" height="15" rx="2"/><path d="M11.5 8.5 h4 M11.5 12 h4"/></svg>',
+  shirt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 L4 6.5 L5.5 10 L8 8.8 V20 h8 V8.8 l2.5 1.2 L20 6.5 L16 4 a4 4 0 0 1-8 0 Z"/></svg>',
+  versus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 l8 4.5 v9 L12 21 l-8-4.5 v-9 Z"/><path d="M8.5 9.5 v5 M8.5 9.5 c1.6 0 2.5 1 2.5 2.5 s-.9 2.5-2.5 2.5"/><path d="M14.8 9.5 l2.4 5.5 M17.2 9.5 l-2.4 5.5"/></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 V4"/><path d="M4 20 h16"/><path d="M8.5 20 v-7 M13 20 v-10 M17.5 20 v-4.5"/></svg>',
+  whistle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 h11 l7-3 v3.5 a7 7 0 1 1-14 .5 L3 12 Z"/><circle cx="13.5" cy="14" r="1.6"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 h8 v5 a4 4 0 0 1-8 0 Z"/><path d="M8 5 H4.5 a3.5 3.5 0 0 0 3.6 3.5 M16 5 h3.5 a3.5 3.5 0 0 1-3.6 3.5"/><path d="M12 13 v4 M8.5 20 h7 M10 17 h4 v3 h-4 Z"/></svg>',
+  ball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2 l3.4 2.4 -1.3 4 h-4.2 l-1.3-4 Z"/><path d="M12 3 v4.2 M5 8.5 l3.9 1.1 M19 8.5 l-3.9 1.1 M6.6 18.5 l2.6-3 M17.4 18.5 l-2.6-3"/></svg>',
+  gate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5 v16 M20 5 v16 M4 5 h16"/><path d="M8.5 5 v16 M13 5 v16 M17.5 5 v16" stroke-width="1" opacity=".55"/><path d="M4 10 h16 M4 15 h16" stroke-width="1" opacity=".55"/><path d="M4 5 V2.5"/></svg>',
+  store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9 L6 4 h12 l1.5 5"/><path d="M4.5 9 a2.3 2.3 0 0 0 4.6 0 a2.3 2.3 0 0 0 4.7 0 a2.3 2.3 0 0 0 4.7 0"/><path d="M6 11.5 V20 h12 v-8.5"/><path d="M9.5 20 v-5 h5 v5"/></svg>',
+  user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5 a7.5 7.5 0 0 1 15 0"/></svg>',
+  ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 a2 2 0 0 0 2-2 h12 a2 2 0 0 0 2 2 v2.5 a2.5 2.5 0 0 0 0 5 V18 a2 2 0 0 0-2 2 H6 a2 2 0 0 0-2-2 v-2.5 a2.5 2.5 0 0 0 0-5 Z"/><path d="M14 6 v2.2 M14 11 v2 M14 15.8 V18" stroke-dasharray="0.5 3"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 s5.5 4.5 5.5 9.5 a5.5 5.5 0 0 1-11 0 C6.5 8.5 12 7 12 3 Z"/><path d="M12 21 a3.2 3.2 0 0 0 3.2-3.2 c0-2-1.6-2.8-3.2-4.8 -1.6 2-3.2 2.8-3.2 4.8 A3.2 3.2 0 0 0 12 21 Z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10 v10 M4 14.5 h16"/><path d="M12 10 C10 10 7.5 9 7.5 6.8 A2 2 0 0 1 11.5 5.8 C12.3 7 12 10 12 10 Z M12 10 c2 0 4.5-1 4.5-3.2 A2 2 0 0 0 12.5 5.8 C11.7 7 12 10 12 10 Z"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 L3 7 l5 3.5 L12 5 l4 5.5 L21 7 l-1 10 Z"/><path d="M5 20.5 h14"/></svg>'
+};
+function icon_(name, cls) {
+  return '<span class="icn ' + (cls || '') + '">' + (ICONS_[name] || ICONS_.ball) + '</span>';
 }
 
 var STATE = {
@@ -7388,7 +7420,7 @@ function renderProfile(app) {
   var loginStreak = (p.loginStreak && p.loginStreak.count) || 0;
   var streakHtml = loginStreak > 0
     ? '<div class="pf-streak">' +
-        '<span class="pf-streak-flame">🔥</span>' +
+        '<span class="pf-streak-flame">' + icon_('flame') + '</span>' +
         '<span class="pf-streak-txt"><b>' + loginStreak + '</b> ' + plural_(loginStreak, 'день', 'дня', 'дней') + ' подряд</span>' +
         '<span class="pf-streak-hint">+' + (10 + Math.min(loginStreak + 1, 7) * 5) + ' XP завтра</span>' +
       '</div>'
@@ -7405,26 +7437,26 @@ function renderProfile(app) {
   // 🎯 Задания — акцентная строка (уведомления — колокольчик в шапке)
   var questRow =
     '<button class="pf-quest-row" onclick="openQuestsModal()">' +
-      '<span class="pf-quest-ico">🎯</span>' +
+      icon_('clipboard', 'pf-quest-ico') +
       '<span class="pf-quest-txt">Задания</span>' +
       '<span class="pf-quest-sub">Ежедневные и недельные · XP</span>' +
       '<span class="pf-quest-chev">›</span>' +
     '</button>' +
     '<button class="pf-quest-row" onclick="openNotifyModal()">' +
-      '<span class="pf-quest-ico">🔔</span>' +
+      icon_('bell', 'pf-quest-ico') +
       '<span class="pf-quest-txt">Уведомления</span>' +
       '<span class="pf-quest-sub">Выбор лиг и напоминаний</span>' +
       '<span class="pf-quest-chev">›</span>' +
     '</button>' +
     '<button class="pf-quest-row" onclick="openDuelsModal()">' +
-      '<span class="pf-quest-ico">⚔️</span>' +
+      icon_('duel', 'pf-quest-ico') +
       '<span class="pf-quest-txt">Дуэли</span>' +
       '<span class="pf-quest-sub">Ставки XP на тур · банк победителю</span>' +
       '<span class="pf-quest-chev">›</span>' +
     '</button>' +
     (window.__WEB_SESSION ?
       '<button class="pf-quest-row" onclick="webLogout_()">' +
-        '<span class="pf-quest-ico">🚪</span>' +
+        icon_('exit', 'pf-quest-ico') +
         '<span class="pf-quest-txt">Выйти</span>' +
         '<span class="pf-quest-sub">' + escapeHtml(USER_NAME) + '</span>' +
         '<span class="pf-quest-chev">›</span>' +
@@ -7434,17 +7466,17 @@ function renderProfile(app) {
   var gameBlock =
     '<div class="pf-game-block">' +
       '<button class="pf-game-card" onclick="openCollection()">' +
-        '<span class="pf-game-ico">📚</span>' +
+        icon_('cards', 'pf-game-ico') +
         '<span class="pf-game-name">Коллекция</span>' +
         '<span class="pf-game-sub">Карточки игроков</span>' +
       '</button>' +
       '<button class="pf-game-card" onclick="openTeamBuilder()">' +
-        '<span class="pf-game-ico">⚽</span>' +
+        icon_('shirt', 'pf-game-ico') +
         '<span class="pf-game-name">Моя команда</span>' +
         '<span class="pf-game-sub">Состав и рейтинг</span>' +
       '</button>' +
       '<button class="pf-game-card" onclick="openTeamBattle()">' +
-        '<span class="pf-game-ico">⚔️</span>' +
+        icon_('versus', 'pf-game-ico') +
         '<span class="pf-game-name">Битва</span>' +
         '<span class="pf-game-sub">Сразить составы</span>' +
       '</button>' +
@@ -7477,7 +7509,9 @@ function renderProfile(app) {
           '</div>' +
         '</div>' +
         '<button class="theme-icon-btn" id="themeToggleBtn" onclick="toggleTheme()">' +
-          (isLight ? '☀️' : '🌙') +
+          (isLight
+            ? '<span class="icn theme-icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3 v2.2 M12 18.8 V21 M3 12 h2.2 M18.8 12 H21 M5.6 5.6 l1.6 1.6 M16.8 16.8 l1.6 1.6 M18.4 5.6 l-1.6 1.6 M7.2 16.8 l-1.6 1.6"/></svg></span>'
+            : '<span class="icn theme-icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5 A8 8 0 1 1 10.5 4 A6.5 6.5 0 0 0 20 13.5 Z"/></svg></span>') +
         '</button>' +
       '</div>' +
       streakHtml +
