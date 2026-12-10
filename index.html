@@ -3627,12 +3627,12 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 /* — отказ/продажа — */
 .coll-sell-btn{background:#ef4444;box-shadow:0 2px 0 #b91c1c}
 .coll-sell-btn:active{box-shadow:0 0 0 #b91c1c}
-/* — коэффициенты (букмекерские плашки) — */
+/* — коэффициенты (букмекерские плашки, компактные) — */
 .odds-btn{
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-width:56px;min-height:52px;padding:5px 10px;border-radius:10px;
+  min-width:48px;min-height:42px;padding:4px 8px;border-radius:9px;
   border:1px solid var(--bm-line);background:#0e1626;color:var(--bm-text);
-  font-size:15px;font-weight:800;line-height:1.1;cursor:pointer;
+  font-size:14px;font-weight:800;line-height:1.1;cursor:pointer;
   transition:transform .1s ease,border-color .12s ease,background .12s ease;
 }
 .odds-btn small{font-size:10px;font-weight:700;color:var(--bm-mut);text-transform:uppercase;letter-spacing:.05em}
@@ -3846,8 +3846,8 @@ function matchTeamsHtml(match, when) {
     a = { name: (parts[1] || "").trim() };
   }
 
-  var hName = h.shortName || h.name || "";
-  var aName = a.shortName || a.name || "";
+  var hName = h.name || h.shortName || "";
+  var aName = a.name || a.shortName || "";
 
   return '' +
     '<div class="match-teams-row">' +
