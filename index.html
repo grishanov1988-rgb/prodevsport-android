@@ -3598,9 +3598,9 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 .battle-skip-btn,.box-collect-btn,.coll-sell-btn,.shop-special-btn,.sbox-btn,.ad-btn,
 .back-btn,.pl-btn,.pl-primary,.pl-claim,.pl-buy,.pl-sub-btn,.shop-buy-btn,.modal-btn,
 .btn-primary,.btn-green,.btn-dark{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  min-height:44px;padding:0 20px;border-radius:10px;border:none;
-  font-size:14px;font-weight:800;letter-spacing:.02em;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:38px;padding:0 16px;border-radius:9px;border:none;
+  font-size:13px;font-weight:800;letter-spacing:.02em;line-height:1;
   text-transform:uppercase;color:var(--bm-ink);background:var(--bm-green);
   box-shadow:0 2px 0 var(--bm-green-dk);cursor:pointer;
   transition:transform .12s ease,opacity .12s ease,box-shadow .12s ease;
@@ -3617,7 +3617,7 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 }
 /* — компактные кнопки — */
 .duel-mini,.back-btn,.coll-sell-btn,.battle-skip-btn,.sbox-btn,.pl-claim,.modal-btn{
-  min-height:36px;padding:0 14px;font-size:12px;border-radius:8px;
+  min-height:32px;padding:0 12px;font-size:11.5px;border-radius:8px;
 }
 /* — вторичные/тёмные — */
 .back-btn,.battle-skip-btn,.modal-btn,.btn-dark{
@@ -3630,9 +3630,9 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 /* — коэффициенты (букмекерские плашки, компактные) — */
 .odds-btn{
   display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-width:48px;min-height:42px;padding:4px 8px;border-radius:9px;
+  min-width:44px;min-height:36px;padding:3px 7px;border-radius:8px;
   border:1px solid var(--bm-line);background:#0e1626;color:var(--bm-text);
-  font-size:14px;font-weight:800;line-height:1.1;cursor:pointer;
+  font-size:13px;font-weight:800;line-height:1.1;cursor:pointer;
   transition:transform .1s ease,border-color .12s ease,background .12s ease;
 }
 .odds-btn small{font-size:10px;font-weight:700;color:var(--bm-mut);text-transform:uppercase;letter-spacing:.05em}
@@ -3644,16 +3644,12 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 /* — фильтры-чипсы — */
 .filter-chip{
   display:inline-flex;align-items:center;justify-content:center;
-  height:36px;padding:0 16px;border-radius:999px;
+  height:32px;padding:0 14px;border-radius:999px;
   border:1px solid var(--bm-line);background:#0e1626;color:var(--bm-mut);
-  font-size:12.5px;font-weight:700;letter-spacing:.03em;cursor:pointer;
+  font-size:12px;font-weight:700;letter-spacing:.03em;cursor:pointer;
   transition:all .12s ease;white-space:nowrap;
 }
 .filter-chip.active,.filter-chip.sel{background:var(--bm-green);border-color:var(--bm-green);color:var(--bm-ink)}
-/* — плотные карточки — */
-.match-card,.duel-card,.task-card,.rating-row,.coll-card,.box-card,.shop-card,.pl-card,.battle-card{
-  background:var(--bm-card);border:1px solid var(--bm-line);border-radius:12px;
-}
 /* — заголовки секций: микро-лейбл букмекера — */
 .section-title,.page-title,.block-title,.pl-title{
   font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;
@@ -3716,11 +3712,9 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
   padding:3px 11px;border-radius:999px}
 .rt-hero-pts{margin-top:8px;font-size:13px;color:var(--bm-mut)}
 .rt-hero-pts b{color:#5bd98f;font-size:16px;font-weight:800}
-#ratingList .rating-row{display:flex;align-items:center;gap:11px;
-  background:var(--bm-card);border:1px solid var(--bm-line);border-radius:12px;
+#ratingList .rating-row{display:flex;align-items:center;gap:11px;border-radius:12px;
   padding:9px 12px;margin-bottom:8px}
-#ratingList .rating-row.me{border-color:rgba(47,208,122,.55);
-  background:linear-gradient(90deg,rgba(47,208,122,.10),var(--bm-card))}
+#ratingList .rating-row.me{border-color:rgba(47,208,122,.55)}
 #ratingList .rank{width:30px;height:30px;flex-shrink:0;border-radius:9px;
   display:flex;align-items:center;justify-content:center;
   font-size:13px;font-weight:800;background:#0e1626;color:var(--bm-mut)}
