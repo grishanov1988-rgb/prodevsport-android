@@ -3698,6 +3698,37 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 .pd2-item.p2 .pd2-ico svg{color:#c6ccd6}
 .pd2-item.p3 .pd2-ico svg{color:#cd8143}
 .pd2-place{margin-top:5px;font-size:15px;font-weight:800;color:var(--bm-mut)}
+
+/* — рейтинг v3: карточка лидера + турнирная таблица — */
+.rt-hero{position:relative;margin:4px 0 14px;padding:20px 16px 16px;border-radius:16px;text-align:center;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(232,183,58,.16),rgba(18,26,43,.92) 68%);
+  border:1px solid rgba(232,183,58,.4);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.rt-hero-crown{display:flex;justify-content:center}
+.rt-hero-crown svg{width:34px;height:34px;color:#ffd166;filter:drop-shadow(0 2px 8px rgba(255,209,102,.5))}
+.rt-hero-avatar{width:74px;height:74px;border-radius:50%;margin:6px auto 8px;
+  display:flex;align-items:center;justify-content:center;font-size:29px;font-weight:800;color:#0b1220;
+  background:linear-gradient(160deg,#ffe9a3,#e8b73a);border:3px solid #ffd166;
+  box-shadow:0 6px 24px rgba(232,183,58,.45)}
+.rt-hero-name{font-size:17px;font-weight:800;color:var(--bm-text)}
+.rt-hero-badge{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:800;
+  text-transform:uppercase;letter-spacing:.09em;color:#ffd166;
+  background:rgba(232,183,58,.12);border:1px solid rgba(232,183,58,.38);
+  padding:3px 11px;border-radius:999px}
+.rt-hero-pts{margin-top:8px;font-size:13px;color:var(--bm-mut)}
+.rt-hero-pts b{color:#5bd98f;font-size:16px;font-weight:800}
+#ratingList .rating-row{display:flex;align-items:center;gap:11px;
+  background:var(--bm-card);border:1px solid var(--bm-line);border-radius:12px;
+  padding:9px 12px;margin-bottom:8px}
+#ratingList .rating-row.me{border-color:rgba(47,208,122,.55);
+  background:linear-gradient(90deg,rgba(47,208,122,.10),var(--bm-card))}
+#ratingList .rank{width:30px;height:30px;flex-shrink:0;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;background:#0e1626;color:var(--bm-mut)}
+#ratingList .rank.rank-top{color:#0b1220}
+#ratingList .rank.rank-1{background:linear-gradient(160deg,#ffe9a3,#e8b73a)}
+#ratingList .rank.rank-2{background:linear-gradient(160deg,#eef2f7,#9aa4b2)}
+#ratingList .rank.rank-3{background:linear-gradient(160deg,#f2b988,#a3622d)}
+#ratingList .points{font-variant-numeric:tabular-nums}
 .rt-ico{width:17px;height:17px;padding:0;background:none;border:none;display:inline-flex;vertical-align:-3px;margin-right:5px}
 .rating-toggle-btn{display:inline-flex;align-items:center;justify-content:center}
 
@@ -5270,12 +5301,16 @@ function renderTotalRatingBody(leagues) {
     return '<div class="content"><div class="empty">Рейтинг пуст.</div></div>';
   }
 
-  // 🏆 Подиум топ-3
-  var html = '<div class="pd2">' +
-    '<div class="pd2-glow"></div>' +
-    podiumItemHtml_(rating[1], 2) +
-    podiumItemHtml_(rating[0], 1) +
-    podiumItemHtml_(rating[2], 3) +
+  // 👑 Карточка лидера
+  var leader = rating[0];
+  var html = '<div class="rt-hero">' +
+    '<div class="rt-hero-crown">' + icon_('crown') + '</div>' +
+    '<div class="rt-hero-avatar">' + escapeHtml((String(leader.name || '?')[0] || '?').toUpperCase()) + '</div>' +
+    '<div class="rt-hero-name um-user-link" data-user="' + escapeHtml(leader.name) + '" ' +
+      'style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">' +
+      escapeHtml(leader.name) + '</div>' +
+    '<div class="rt-hero-badge">Лидер сезона</div>' +
+    '<div class="rt-hero-pts"><b>' + Number(leader.points || 0).toLocaleString('ru-RU') + '</b> XP</div>' +
   '</div>';
 
   // 📤 шеринг
@@ -5293,10 +5328,9 @@ function renderTotalRatingBody(leagues) {
   html += '<div class="content" id="ratingList">';
   rating.forEach(function (r, idx) {
     var rank = idx + 1;
-    if (rank <= 3) return; // топ-3 уже на подиуме
     var isMe = (r.name === USER_NAME);
     var cls = isMe ? 'me' : '';
-    var medal = rank + '.';
+    var rankCls = rank <= 3 ? ' rank-top rank-' + rank : '';
     var leaguesLine = leagueCodes
       .filter(function (c) { return (r.leagues && r.leagues[c]) > 0; })
       .map(function (c) {
@@ -5310,7 +5344,7 @@ function renderTotalRatingBody(leagues) {
 
     html +=
       '<div class="rating-row ' + cls + '" data-name="' + escapeHtml(r.name).toLowerCase() + '">' +
-        '<div class="rank">' + medal + '</div>' +
+        '<div class="rank' + rankCls + '">' + rank + '</div>' +
         '<div style="flex:1;min-width:0">' +
           '<div class="name um-user-link" data-user="' + escapeHtml(r.name) + '" ' +
             'style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px">' +
