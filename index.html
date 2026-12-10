@@ -3663,6 +3663,44 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 .rating-share-btn{min-width:44px;width:44px;padding:0}
 .rating-share-btn svg{width:20px;height:20px}
 
+/* — пьедестал v2: ступени с медалями — */
+.pd2{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;
+  padding:26px 12px 0;margin:2px 0 14px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(47,208,122,.10),transparent 62%)}
+.pd2-glow{position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:linear-gradient(180deg,transparent,rgba(47,208,122,.07))}
+.pd2-item{position:relative;z-index:1;flex:1;max-width:118px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.pd2-item.p1{max-width:134px}
+.pd2-crown{height:26px;margin-bottom:1px;display:flex;align-items:flex-end}
+.pd2-crown svg{width:30px;height:30px;color:#ffd166;filter:drop-shadow(0 2px 6px rgba(255,209,102,.45))}
+.pd2-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:22px;font-weight:800;color:#0b1220;margin-bottom:6px;
+  background:linear-gradient(160deg,#bfc7d1,#6f767f);border:3px solid rgba(255,255,255,.25)}
+.pd2-item.p1 .pd2-avatar{width:70px;height:70px;font-size:27px;
+  background:linear-gradient(160deg,#ffe9a3,#e8b73a);border-color:#ffd166;
+  box-shadow:0 4px 18px rgba(232,183,58,.4)}
+.pd2-item.p2 .pd2-avatar{background:linear-gradient(160deg,#eef2f7,#9aa4b2);border-color:#d7dde6}
+.pd2-item.p3 .pd2-avatar{background:linear-gradient(160deg,#f2b988,#a3622d);border-color:#cd8143}
+.pd2-name{width:100%;font-size:13px;font-weight:800;color:var(--bm-text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.pd2-pts{font-size:12px;font-weight:800;color:#5bd98f;margin-top:2px}
+.pd2-step{width:100%;margin-top:8px;border-radius:12px 12px 0 0;
+  display:flex;flex-direction:column;align-items:center;padding-top:10px;
+  background:#121a2b;border:1px solid var(--bm-line);border-bottom:none}
+.pd2-item.p1 .pd2-step{height:106px;
+  background:linear-gradient(180deg,rgba(232,183,58,.24),rgba(18,26,43,.92));
+  border-color:rgba(232,183,58,.55);box-shadow:0 -6px 24px rgba(232,183,58,.16)}
+.pd2-item.p2 .pd2-step{height:80px}
+.pd2-item.p3 .pd2-step{height:64px}
+.pd2-ico svg{width:26px;height:26px}
+.pd2-item.p1 .pd2-ico svg{color:#ffd166}
+.pd2-item.p2 .pd2-ico svg{color:#c6ccd6}
+.pd2-item.p3 .pd2-ico svg{color:#cd8143}
+.pd2-place{margin-top:5px;font-size:15px;font-weight:800;color:var(--bm-mut)}
+.rt-ico{width:17px;height:17px;padding:0;background:none;border:none;display:inline-flex;vertical-align:-3px;margin-right:5px}
+.rating-toggle-btn{display:inline-flex;align-items:center;justify-content:center}
+
 /* — иконки заданий: компактные SVG — */
 .task-ico-svg{width:18px;height:18px;padding:0;background:none;border:none;color:#5bd98f;display:inline-flex}
 .task-card .task-icon .task-ico-svg svg{width:18px;height:18px}
@@ -5122,13 +5160,13 @@ function renderRating(app) {
 
 function ratingToggleHtml_() {
   var modes = [
-    ['total', '🏆 Общий'],
-    ['tour', '🎯 За тур']
+    ['total', ' Общий', 'trophy'],
+    ['tour', ' За тур', 'chart']
   ];
   var html = '<div class="rating-toggle">';
   modes.forEach(function (m) {
     html += '<div class="rating-toggle-btn ' + (STATE.ratingMode === m[0] ? 'active' : '') +
-      '" data-mode="' + m[0] + '">' + m[1] + '</div>';
+      '" data-mode="' + m[0] + '">' + icon_(m[2], 'rt-ico') + '<span>' + m[1] + '</span></div>';
   });
   return html + '</div>';
 }
@@ -5212,17 +5250,14 @@ function podiumItemHtml_(r, place) {
   if (!r) return '';
   var initial = escapeHtml((String(r.name || '?')[0] || '?').toUpperCase());
   return '' +
-    '<div class="podium-card podium-item-' + place + '">' +
-      '<div class="pd-trophy">' + trophySvg_(place, initial) + '</div>' +
-      '<div class="pd-block">' +
-        '<div class="pd-grass"></div>' +
-        '<div class="pd-plaque">' +
-          '<div class="pp-name um-user-link" data-user="' + escapeHtml(r.name) + '" ' +
-            'style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:2px">' +
-            escapeHtml(r.name) + '</div>' +
-          '<div class="pp-pts">' + r.points + ' очк.</div>' +
-        '</div>' +
-        '<div class="pd-fill"></div>' +
+    '<div class="pd2-item p' + place + '">' +
+      (place === 1 ? '<div class="pd2-crown">' + icon_('crown') + '</div>' : '') +
+      '<div class="pd2-avatar">' + initial + '</div>' +
+      '<div class="pd2-name um-user-link" data-user="' + escapeHtml(r.name) + '">' + escapeHtml(r.name) + '</div>' +
+      '<div class="pd2-pts">' + Number(r.points || 0).toLocaleString('ru-RU') + ' XP</div>' +
+      '<div class="pd2-step">' +
+        '<span class="pd2-ico">' + icon_('trophy') + '</span>' +
+        '<span class="pd2-place">' + place + '</span>' +
       '</div>' +
     '</div>';
 }
@@ -5236,11 +5271,8 @@ function renderTotalRatingBody(leagues) {
   }
 
   // 🏆 Подиум топ-3
-  var confetti = '';
-  for (var ci = 0; ci < 8; ci++) confetti += '<i></i>';
-  var html = '<div class="podium">' +
-    '<div class="podium-balls"></div>' +
-    '<div class="pd-confetti">' + confetti + '</div>' +
+  var html = '<div class="pd2">' +
+    '<div class="pd2-glow"></div>' +
     podiumItemHtml_(rating[1], 2) +
     podiumItemHtml_(rating[0], 1) +
     podiumItemHtml_(rating[2], 3) +
