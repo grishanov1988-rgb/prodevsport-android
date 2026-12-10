@@ -3627,20 +3627,28 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 /* — отказ/продажа — */
 .coll-sell-btn{background:#ef4444;box-shadow:0 2px 0 #b91c1c}
 .coll-sell-btn:active{box-shadow:0 0 0 #b91c1c}
-/* — коэффициенты (букмекерские плашки) — */
-.odds-btn{
-  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  min-width:56px;min-height:52px;padding:5px 10px;border-radius:10px;
+/* — форма прогноза (вместо «коэффициентов») — */
+.predict-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:auto;flex-shrink:0;
+  min-height:40px;padding:0 18px;border-radius:10px;border:none;
+  background:var(--bm-green);color:var(--bm-ink);
+  font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;line-height:1;
+  box-shadow:0 2px 0 var(--bm-green-dk);cursor:pointer;
+  transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent;
+}
+.predict-toggle:active{transform:translateY(2px);box-shadow:0 0 0 var(--bm-green-dk)}
+.predict-form{margin-top:6px}
+.po-row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.po-chip{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;padding:0 14px;border-radius:9px;
   border:1px solid var(--bm-line);background:#0e1626;color:var(--bm-text);
-  font-size:15px;font-weight:800;line-height:1.1;cursor:pointer;
-  transition:transform .1s ease,border-color .12s ease,background .12s ease;
+  font-size:13px;font-weight:700;cursor:pointer;max-width:132px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:all .12s ease;-webkit-tap-highlight-color:transparent;
 }
-.odds-btn small{font-size:10px;font-weight:700;color:var(--bm-mut);text-transform:uppercase;letter-spacing:.05em}
-.odds-btn:active{transform:scale(.95)}
-.odds-btn.sel,.odds-btn.active{
-  background:var(--bm-green);border-color:var(--bm-green);color:var(--bm-ink);
-}
-.odds-btn.sel small,.odds-btn.active small{color:rgba(11,18,32,.65)}
+.po-chip.selected{background:var(--bm-green);border-color:var(--bm-green);color:var(--bm-ink)}
 /* — фильтры-чипсы — */
 .filter-chip{
   display:inline-flex;align-items:center;justify-content:center;
@@ -5802,25 +5810,19 @@ function loadLeagueMatchesList(leagueId) {
           html += '<div class="match-locked">начался</div>';
         } else {
           html +=
-            '<div class="odds-row">' +
-              '<div class="odds-btn" data-outcome="П1">' +
-                '<span class="odds-label">П1</span>' +
-                '<span class="odds-sub">' + escapeHtml(team1) + '</span>' +
-              '</div>' +
-              '<div class="odds-btn" data-outcome="Ничья">' +
-                '<span class="odds-label">X</span>' +
-                '<span class="odds-sub">ничья</span>' +
-              '</div>' +
-              '<div class="odds-btn" data-outcome="П2">' +
-                '<span class="odds-label">П2</span>' +
-                '<span class="odds-sub">' + escapeHtml(team2) + '</span>' +
-              '</div>' +
+            '<button class="predict-toggle" data-predtoggle="' + idx + '">Прогноз</button>' +
+            '<div class="predict-form" style="display:none">' +
+            '<div class="po-row">' +
+              '<div class="po-chip" data-outcome="П1">' + escapeHtml(team1) + '</div>' +
+              '<div class="po-chip" data-outcome="Ничья">Ничья</div>' +
+              '<div class="po-chip" data-outcome="П2">' + escapeHtml(team2) + '</div>' +
             '</div>' +
             '<div class="score-inline" id="lgScoreRow-' + idx + '" style="display:none">' +
               '<input type="tel" inputmode="numeric" maxlength="2" placeholder="0" id="lgScoreHome-' + idx + '">' +
               '<span class="score-colon">:</span>' +
               '<input type="tel" inputmode="numeric" maxlength="2" placeholder="0" id="lgScoreAway-' + idx + '">' +
               '<button class="score-save" data-lgsave="' + idx + '">✓</button>' +
+            '</div>' +
             '</div>';
         }
         html += '</div>';
@@ -5850,18 +5852,22 @@ function loadLeagueMatchesList(leagueId) {
         if (!card) return;
 
         var selectedOutcome = null;
-        $$('.odds-btn', card).forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            $$('.odds-btn', card).forEach(function(b) { b.classList.remove('selected'); });
-            btn.classList.add('selected');
-            selectedOutcome = btn.dataset.outcome;
+        var ptoggle = card.querySelector('[data-predtoggle]');
+        if (ptoggle) {
+          ptoggle.addEventListener('click', function() {
+            var f = card.querySelector('.predict-form');
+            if (f) f.style.display = 'block';
+            ptoggle.style.display = 'none';
+          });
+        }
+        $$('.po-chip', card).forEach(function(chip) {
+          chip.addEventListener('click', function() {
+            $$('.po-chip', card).forEach(function(c) { c.classList.remove('selected'); });
+            chip.classList.add('selected');
+            selectedOutcome = chip.dataset.outcome;
 
             var row = document.getElementById('lgScoreRow-' + idx);
-            if (row) {
-              row.style.display = 'flex';
-              var odds = card.querySelector('.odds-row');
-              if (odds) odds.style.display = 'none';
-            }
+            if (row) row.style.display = 'flex';
           });
         });
 
@@ -6724,19 +6730,13 @@ function renderMatchesList(leagueCode) {
       html += '<div class="match-locked">начался</div>';
     } else {
       html +=
-        '<div class="odds-row">' +
-          '<div class="odds-btn' + (sel && sel.outcome === 'П1' ? ' selected' : '') + '" data-outcome="П1">' +
-            '<span class="odds-label">П1</span>' +
-            '<span class="odds-sub">' + escapeHtml(team1) + '</span>' +
-          '</div>' +
-          '<div class="odds-btn' + (sel && sel.outcome === 'Ничья' ? ' selected' : '') + '" data-outcome="Ничья">' +
-            '<span class="odds-label">X</span>' +
-            '<span class="odds-sub">ничья</span>' +
-          '</div>' +
-          '<div class="odds-btn' + (sel && sel.outcome === 'П2' ? ' selected' : '') + '" data-outcome="П2">' +
-            '<span class="odds-label">П2</span>' +
-            '<span class="odds-sub">' + escapeHtml(team2) + '</span>' +
-          '</div>' +
+        (sel ? '' :
+        '<button class="predict-toggle" data-predtoggle="' + i + '">Прогноз</button>') +
+        '<div class="predict-form" id="predForm-' + i + '" style="display:' + (sel ? 'block' : 'none') + '">' +
+        '<div class="po-row">' +
+          '<div class="po-chip' + (sel && sel.outcome === 'П1' ? ' selected' : '') + '" data-outcome="П1">' + escapeHtml(team1) + '</div>' +
+          '<div class="po-chip' + (sel && sel.outcome === 'Ничья' ? ' selected' : '') + '" data-outcome="Ничья">Ничья</div>' +
+          '<div class="po-chip' + (sel && sel.outcome === 'П2' ? ' selected' : '') + '" data-outcome="П2">' + escapeHtml(team2) + '</div>' +
         '</div>' +
         '<div class="score-inline" id="scoreRow-' + i + '" style="display:' + (sel ? 'flex' : 'none') + '">' +
           '<input type="tel" inputmode="numeric" maxlength="2" placeholder="0" id="scoreHome-' + i + '">' +
@@ -6746,6 +6746,7 @@ function renderMatchesList(leagueCode) {
           (STATE.jokerStatus && STATE.jokerStatus.canUseNow
             ? '<button class="joker-toggle" id="jokerTgl-' + i + '" title="Джокер: удвоит XP за угаданный исход/счёт">🃏</button>'
             : '') +
+        '</div>' +
         '</div>';
     }
     html += '</div>';
@@ -6765,23 +6766,31 @@ function renderMatchesList(leagueCode) {
     }
     if (matchStarted) return;
 
-    $$('.odds-btn', card).forEach(function(btn) {
-      btn.addEventListener('click', function() {
+    var ptoggle = card.querySelector('[data-predtoggle]');
+    if (ptoggle) {
+      ptoggle.addEventListener('click', function() {
         haptic('light');
-        $$('.odds-btn', card).forEach(function(b) { b.classList.remove('selected'); });
-        btn.classList.add('selected');
+        var f = document.getElementById('predForm-' + idx);
+        if (f) f.style.display = 'block';
+        ptoggle.style.display = 'none';
+      });
+    }
+
+    $$('.po-chip', card).forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        haptic('light');
+        $$('.po-chip', card).forEach(function(c) { c.classList.remove('selected'); });
+        chip.classList.add('selected');
 
         STATE.selectedMatch = {
           matchName: m.matchName,
           leagueCode: leagueCode,
-          outcome: btn.dataset.outcome
+          outcome: chip.dataset.outcome
         };
 
         var row = document.getElementById('scoreRow-' + idx);
         if (row) {
           row.style.display = 'flex';
-          var odds = card.querySelector('.odds-row');
-          if (odds) odds.style.display = 'none';
           var h = document.getElementById('scoreHome-' + idx);
           if (h) h.focus();
         }
