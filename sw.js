@@ -2,7 +2,7 @@
 var CACHE = 'tt-android-v2';
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE).then(function(c) {
-    return c.addAll(['./index.html', './config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']);
+    return c.addAll(['./index.html', './config.js', './push-config.js', './push.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']);
   }).catch(function(){}));
   self.skipWaiting();
 });
