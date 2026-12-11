@@ -29,4 +29,4 @@ window.TT_FCM_CONFIG = {
   appId: "1:113376518728:web:5379161d4f527bebd6ae7d"
 };
 
-window.TT_FCM_VAPID = null; // публичный VAPID-ключ (строка B...)
+window.TT_FCM_VAPID = "BHEikigU6fIolcl8_YMjO_c610skaO16AWDPPdRPs9p-C5lYDyNif6C2owzi10HQZWlmA-Z81-xVaTo61D5V9Ek";
