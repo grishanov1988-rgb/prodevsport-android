@@ -46,8 +46,8 @@
           .catch(function (e) { return fail('token', e); });
       }, function (e) { return fail('sw', e); });
     }).then(function (res) {
-      // Любая строка с '|' — это уже диагностический отказ, прокидываем дальше
-      if (typeof res === 'string') return res;
+      // Строка с '|' — диагностический отказ; обычная строка — это сам FCM-токен
+      if (typeof res === 'string' && res.indexOf('|') > -1) return res;
       var token = res;
       if (!token) return 'token|пустой токен';
       localStorage.setItem('tt_push_asked', '1');
