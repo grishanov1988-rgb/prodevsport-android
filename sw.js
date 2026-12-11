@@ -2,7 +2,7 @@
 var CACHE = 'tt-android-v3';
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE).then(function(c) {
-    return c.addAll(['./index.html', './config.js', './push-config.js', './push.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']);
+    return c.addAll(['./index.html', './config.js', './push-config.js', './push.js', './vendor/firebase-app.js', './vendor/firebase-messaging.js', './vendor/firebase-app-compat.js', './vendor/firebase-messaging-compat.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png']);
   }).catch(function(){}));
   self.skipWaiting();
 });

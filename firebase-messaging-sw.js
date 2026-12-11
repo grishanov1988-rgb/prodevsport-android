@@ -1,7 +1,8 @@
 // Service Worker Firebase Cloud Messaging — фоновые push-уведомления.
 // Регистрируется только когда в push-config.js заполнен TT_FCM_CONFIG.
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
+// Firebase SDK хранится локально в /vendor — не зависим от CDN gstatic
+importScripts('vendor/firebase-app-compat.js');
+importScripts('vendor/firebase-messaging-compat.js');
 importScripts('push-config.js');
 
 if (self.TT_FCM_CONFIG && self.TT_FCM_CONFIG.apiKey) {

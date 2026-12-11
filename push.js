@@ -1,8 +1,10 @@
 // ============================================================
 //  PUSH-КЛИЕНТ (FCM) для Android/PWA-версии.
-//  Вызывается после bootstrap(). Возвращает Promise со
-//  строковым статусом: ok | denied | unsupported | not_configured
-//  — чтобы UI (переключатель в профиле) мог показать результат.
+//  Firebase SDK подключён ЛОКАЛЬНО из ./vendor — работает
+//  даже если CDN Google заблокирован/недоступен.
+//  Возвращает Promise со строковым статусом:
+//  ok | denied | refused | unsupported | not_configured |
+//  import_fail | sw_fail | token_fail | send_fail | network
 // ============================================================
 (function () {
   window.initPush = function () {
@@ -15,13 +17,14 @@
     // Не дёргаем пользователя повторно, если уже отказал
     if (Notification.permission !== 'granted' && localStorage.getItem('tt_push_asked') === '1') return Promise.resolve('refused');
 
+    var appMod, msgMod, messaging;
     return Promise.all([
-      import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js')
-    ]).then(function (mods) {
-      var appMod = mods[0], msgMod = mods[1];
+      import('./vendor/firebase-app.js'),
+      import('./vendor/firebase-messaging.js')
+    ]).catch(function () { return Promise.reject('import_fail'); }).then(function (mods) {
+      appMod = mods[0]; msgMod = mods[1];
       var app = appMod.initializeApp(cfg);
-      var messaging = msgMod.getMessaging(app);
+      messaging = msgMod.getMessaging(app);
 
       // Сообщения, пришедшие при открытом приложении — тостом
       msgMod.onMessage(messaging, function (payload) {
@@ -29,15 +32,22 @@
         if (n.body && typeof window.showToast === 'function') window.showToast(n.body, 'info');
       });
 
-      return navigator.serviceWorker.register('firebase-messaging-sw.js').then(function (reg) {
-        return msgMod.getToken(messaging, { vapidKey: vapid, serviceWorkerRegistration: reg });
-      }).then(function (token) {
-        if (!token) return 'no_token';
-        localStorage.setItem('tt_push_asked', '1');
-        return window.callServer('miniApp_registerPushToken', window.CHAT_ID, window.USER_NAME, token, 'android')
-          .then(function () { return 'ok'; })
-          .catch(function () { return 'ok_local'; }); // токен есть, сервер ответил с ошибкой
+      return navigator.serviceWorker.register('firebase-messaging-sw.js').catch(function () {
+        return Promise.reject('sw_fail');
       });
-    }).catch(function () { return 'network'; }); // офлайн/блокировка CDN
+    }).then(function (reg) {
+      return msgMod.getToken(messaging, { vapidKey: vapid, serviceWorkerRegistration: reg }).catch(function () {
+        return Promise.reject('token_fail');
+      });
+    }).then(function (token) {
+      if (!token) return 'token_fail';
+      localStorage.setItem('tt_push_asked', '1');
+      return window.callServer('miniApp_registerPushToken', window.CHAT_ID, window.USER_NAME, token, 'android')
+        .then(function () { return 'ok'; })
+        .catch(function () { return 'send_fail'; }); // токен есть, сервер не ответил
+    }).catch(function (err) {
+      if (typeof err === 'string') return err;
+      return 'network';
+    });
   };
 })();
