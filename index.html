@@ -3253,6 +3253,10 @@ body.light .battle-timeline { background: rgba(29,26,18,.04); }
 /* 🎯 Строка «Задания» */
 .pf-quest-row{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 0;padding:10px 14px;border-radius:13px;background:linear-gradient(120deg,rgba(47,208,122,.13),rgba(10,14,11,.35));border:1px solid rgba(47,208,122,.3);color:var(--text);font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;text-align:left}
 .pf-quest-row:active{transform:scale(.97);border-color:rgba(47,208,122,.6);box-shadow:0 0 14px rgba(47,208,122,.22)}
+.pf-push-status{margin-left:auto;flex-shrink:0;font-size:10px;font-weight:800;padding:3px 9px;border-radius:20px;letter-spacing:.2px}
+.pf-push-status.on{background:rgba(47,208,122,.18);border:1px solid rgba(47,208,122,.5);color:#5bd98f}
+.pf-push-status.off{background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.4);color:#ffd166}
+.pf-push-status.blk{background:rgba(255,92,92,.12);border:1px solid rgba(255,92,92,.45);color:#ff8a8a}
 .icn{display:inline-flex;align-items:center;justify-content:center}
 .icn svg{width:100%;height:100%;display:block}
 .pf-quest-ico{width:28px;height:28px;flex-shrink:0;padding:6px;border-radius:9px;background:rgba(47,208,122,.13);border:1px solid rgba(47,208,122,.3);color:#5bd98f}
@@ -7698,6 +7702,40 @@ function openPrivateLeaguesFromMatches(e) {
   openPrivateLeaguesFromProfile();
 }
 
+// Статус push-уведомлений для строки в профиле
+function pushStatusText_() {
+  if (!('Notification' in window)) return 'не поддерживается';
+  if (Notification.permission === 'granted') return 'включены';
+  if (Notification.permission === 'denied') return 'запрещены';
+  return 'настроить';
+}
+function pushStatusClass_() {
+  if (!('Notification' in window)) return 'blk';
+  if (Notification.permission === 'granted') return 'on';
+  if (Notification.permission === 'denied') return 'blk';
+  return 'off';
+}
+// Тап по строке — инициируем регистрацию и показываем результат
+function onPushRowTap() {
+  if (typeof window.initPush !== 'function') { showToast('Push-модуль не загружен', 'error'); return; }
+  showToast('Подключаю уведомления…', 'info');
+  Promise.resolve(window.initPush()).then(function (st) {
+    var msg = {
+      ok: 'Уведомления включены ✅',
+      ok_local: 'Токен получен, повтори чуть позже',
+      denied: 'Запрещено в настройках браузера/системы',
+      refused: 'Ты раньше отказался — разреши в настройках',
+      unsupported: 'Не поддерживается в этом браузере',
+      not_configured: 'Push пока не настроен',
+      no_token: 'Токен не выдался — проверь интернет',
+      network: 'Нет сети или заблокирован CDN Google'
+    }[st] || 'Неизвестный статус: ' + st;
+    showToast(msg, st === 'ok' ? 'success' : 'error');
+    var el = document.getElementById('pf-push-status');
+    if (el) { el.textContent = pushStatusText_(); el.className = 'pf-push-status ' + pushStatusClass_(); }
+  });
+}
+
 function renderProfile(app) {
   if (STATE.viewingCollection) { renderCollectionView(app); return; }
 
@@ -7741,6 +7779,11 @@ function renderProfile(app) {
       '<span class="pf-quest-txt">Уведомления</span>' +
       '<span class="pf-quest-sub">Выбор лиг и напоминаний</span>' +
       '<span class="pf-quest-chev">›</span>' +
+    '</button>' +
+    '<button class="pf-quest-row" onclick="onPushRowTap()">' +
+      icon_('ball', 'pf-quest-ico') +
+      '<span class="pf-quest-txt">Push-уведомления</span>' +
+      '<span class="pf-push-status ' + pushStatusClass_() + '" id="pf-push-status">' + pushStatusText_() + '</span>' +
     '</button>' +
     '<button class="pf-quest-row" onclick="openDuelsModal()">' +
       icon_('duel', 'pf-quest-ico') +

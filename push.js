@@ -1,21 +1,21 @@
 // ============================================================
 //  PUSH-КЛИЕНТ (FCM) для Android/PWA-версии.
-//  Вызывается после bootstrap(). Если конфиг не заполнен —
-//  ничего не делает. Первый запуск спрашивает разрешение
-//  на уведомления, дальше токен обновляется сам.
+//  Вызывается после bootstrap(). Возвращает Promise со
+//  строковым статусом: ok | denied | unsupported | not_configured
+//  — чтобы UI (переключатель в профиле) мог показать результат.
 // ============================================================
 (function () {
   window.initPush = function () {
     var cfg = window.TT_FCM_CONFIG;
     var vapid = window.TT_FCM_VAPID;
-    if (!cfg || !cfg.apiKey || !vapid) return;                 // пуши не настроены
-    if (!('Notification' in window) || !('serviceWorker' in navigator)) return;
-    if (typeof window.callServer !== 'function') return;
-    if (Notification.permission === 'denied') return;
+    if (!cfg || !cfg.apiKey || !vapid) return Promise.resolve('not_configured');
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) return Promise.resolve('unsupported');
+    if (typeof window.callServer !== 'function') return Promise.resolve('unsupported');
+    if (Notification.permission === 'denied') return Promise.resolve('denied');
     // Не дёргаем пользователя повторно, если уже отказал
-    if (Notification.permission !== 'granted' && localStorage.getItem('tt_push_asked') === '1') return;
+    if (Notification.permission !== 'granted' && localStorage.getItem('tt_push_asked') === '1') return Promise.resolve('refused');
 
-    Promise.all([
+    return Promise.all([
       import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
       import('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging.js')
     ]).then(function (mods) {
@@ -32,11 +32,12 @@
       return navigator.serviceWorker.register('firebase-messaging-sw.js').then(function (reg) {
         return msgMod.getToken(messaging, { vapidKey: vapid, serviceWorkerRegistration: reg });
       }).then(function (token) {
-        if (!token) return;
+        if (!token) return 'no_token';
         localStorage.setItem('tt_push_asked', '1');
         return window.callServer('miniApp_registerPushToken', window.CHAT_ID, window.USER_NAME, token, 'android')
-          .catch(function () {});
+          .then(function () { return 'ok'; })
+          .catch(function () { return 'ok_local'; }); // токен есть, сервер ответил с ошибкой
       });
-    }).catch(function () { /* офлайн/блокировка CDN — молча пропускаем */ });
+    }).catch(function () { return 'network'; }); // офлайн/блокировка CDN
   };
 })();
