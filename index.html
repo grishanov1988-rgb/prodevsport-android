@@ -2323,9 +2323,12 @@ body.light .sbc-progress { background: rgba(29,26,18,.07); }
 }
 .card-back-pattern {
   font-size: 44px;
+  color: rgba(47,208,122,.85);
   filter: drop-shadow(0 0 12px rgba(47,208,122,.65));
   animation: backPulse 1.5s ease-in-out infinite;
 }
+.card-back-ico { display: inline-flex; width: 46px; height: 46px; }
+.card-back-ico svg { width: 100%; height: 100%; }
 .card-back-label {
   font-size: 9px; letter-spacing: 3px; margin-top: 9px;
   color: rgba(47,208,122,.6);
@@ -3671,6 +3674,58 @@ body.light .xh-item { background: rgba(29,26,18,.03); }
 .league-card .lc-name{font-size:14.5px}
 .league-card .lc-sub{margin-top:2px}
 .league-card .lc-arrow{font-size:16px}
+/* — строки матчей: плотные ряды как в ленте букмекера — */
+.match-card{padding:5px 8px;gap:7px;min-height:36px;margin-bottom:4px;border-radius:10px}
+.match-teams-row{font-size:12px;gap:6px}
+.match-card .match-teams-row .team-crest,
+.match-card .match-teams-row .team-crest-fallback{width:16px;height:16px;font-size:8px}
+.match-card .match-when{font-size:9px;padding-left:6px}
+.match-card .match-time{font-size:9px;padding:2px 6px;border-radius:6px}
+.match-card .match-final{font-size:12px}
+/* — плашки П1/X/П2: тот же профиль, что и у остальных кнопок — */
+.match-card .odds-row{gap:5px}
+.odds-btn{min-width:36px;min-height:28px;padding:2px 6px;border-radius:7px;font-size:10.5px;font-weight:800}
+.odds-btn small{font-size:8.5px}
+/* — коллекция: прямоугольные карточки (фото · рейтинг · страна · клуб · позиция) — */
+.coll-grid-cards{grid-template-columns:1fr !important;gap:8px}
+.coll-row{
+  position:relative;display:flex;align-items:center;gap:11px;
+  padding:8px 10px 8px 13px;border-radius:11px;
+  border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.14));
+  overflow:hidden;
+}
+.coll-row::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--rar,#8a94a3);
+}
+.cr-photo{
+  width:46px;height:46px;border-radius:10px;flex-shrink:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.16),transparent 60%),#0d1520;
+  box-shadow:inset 0 0 0 1px var(--rar,#2a3548);
+}
+.cr-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cr-photo span{font-size:15px;font-weight:900;color:#fff;text-transform:uppercase}
+.cr-main{flex:1;min-width:0}
+.cr-top{display:flex;align-items:center;gap:7px;min-width:0}
+.cr-ovr{font-size:17px;font-weight:900;color:var(--bm-text);line-height:1}
+.cr-pos{
+  font-size:8.5px;font-weight:800;padding:2.5px 6px;border-radius:5px;flex-shrink:0;
+  background:rgba(47,208,122,.15);color:var(--bm-green);letter-spacing:.05em;
+}
+.cr-name{
+  font-size:13.5px;font-weight:800;color:var(--bm-text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;
+}
+.cr-meta{
+  font-size:10.5px;color:var(--bm-mut);margin-top:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.cr-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.coll-row .cm-qty{position:static;bottom:auto;right:auto;box-shadow:none;padding:2px 7px}
+.coll-row .coll-sell-btn{width:auto;max-width:none}
+.coll-row .cr-rar{font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 /* — заголовки секций: микро-лейбл букмекера — */
 .section-title,.page-title,.block-title,.pl-title{
   font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;
@@ -4070,7 +4125,13 @@ var ICONS_ = {
   ticket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 a2 2 0 0 0 2-2 h12 a2 2 0 0 0 2 2 v2.5 a2.5 2.5 0 0 0 0 5 V18 a2 2 0 0 0-2 2 H6 a2 2 0 0 0-2-2 v-2.5 a2.5 2.5 0 0 0 0-5 Z"/><path d="M14 6 v2.2 M14 11 v2 M14 15.8 V18" stroke-dasharray="0.5 3"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 s5.5 4.5 5.5 9.5 a5.5 5.5 0 0 1-11 0 C6.5 8.5 12 7 12 3 Z"/><path d="M12 21 a3.2 3.2 0 0 0 3.2-3.2 c0-2-1.6-2.8-3.2-4.8 -1.6 2-3.2 2.8-3.2 4.8 A3.2 3.2 0 0 0 12 21 Z"/></svg>',
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M12 10 v10 M4 14.5 h16"/><path d="M12 10 C10 10 7.5 9 7.5 6.8 A2 2 0 0 1 11.5 5.8 C12.3 7 12 10 12 10 Z M12 10 c2 0 4.5-1 4.5-3.2 A2 2 0 0 0 12.5 5.8 C11.7 7 12 10 12 10 Z"/></svg>',
-  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 L3 7 l5 3.5 L12 5 l4 5.5 L21 7 l-1 10 Z"/><path d="M5 20.5 h14"/></svg>'
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 L3 7 l5 3.5 L12 5 l4 5.5 L21 7 l-1 10 Z"/><path d="M5 20.5 h14"/></svg>',
+  boot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.2 c0-1.1.9-2 2-2 h4.6 l3.6-3.7 c1-.9 2.4-.9 3.4-.1 l4.5 3.6 c.8.6 1.4 1.6 1.4 2.7 v.5 Z"/><path d="M3 15.2 h19 v1.6 a1.6 1.6 0 0 1-1.6 1.6 H4.6 A1.6 1.6 0 0 1 3 16.8 Z"/><path d="M10.5 12.6 l1.6 1.6 M12.4 10.8 l1.8 1.7"/><path d="M6.5 18.4 v1.6 M10.8 18.4 v1.6 M15.1 18.4 v1.6"/></svg>',
+  glove: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21 v-9.5 a1.6 1.6 0 0 1 3.2 0 V8 a1.6 1.6 0 0 1 3.2 0 v1.3 a1.6 1.6 0 0 1 3.2 0 V15"/><path d="M7 21 c-1.8-.6-3-2.3-3-4.3 v-3.4"/><path d="M16.6 15 c0 3.4-2.6 6-6 6 H7"/><path d="M5 21 h13.5"/></svg>',
+  refcard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="3.5" width="10" height="15.5" rx="1.8" transform="rotate(10 12 12)"/><rect x="9" y="6.5" width="10" height="15.5" rx="1.8" opacity=".45" transform="rotate(-7 14 14)"/></svg>',
+  stadium: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13.5" rx="8.6" ry="4.6"/><ellipse cx="12" cy="13.5" rx="4.4" ry="2.2"/><path d="M5.5 9.8 V4.5 M18.5 9.8 V4.5"/><path d="M4 4.5 h3 M17 4.5 h3"/><path d="M3.5 21 h17"/></svg>',
+  medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5"/><path d="M8.6 10.4 L7 3.5 h3.8 l1.2 4.6 M15.4 10.4 L17 3.5 h-3.8 l-1.2 4.6"/><path d="M12 12.4 l.8 1.7 1.9.3 -1.4 1.3 .3 1.9 -1.6-.8 -1.6.8 .3-1.9 -1.4-1.3 1.9-.3 Z"/></svg>',
+  tactics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2"/><circle cx="9" cy="8.5" r="1.4"/><circle cx="15" cy="7" r="1.4"/><circle cx="12" cy="13" r="1.4"/><circle cx="16.3" cy="15.6" r="1.4"/><path d="M10.2 8.8 l3.5-1.3 M9.9 9.7 l1.5 2.3 M13.1 13.7 l2 1.5"/></svg>'
 };
 function icon_(name, cls) {
   return '<span class="icn ' + (cls || '') + '">' + (ICONS_[name] || ICONS_.ball) + '</span>';
@@ -4084,7 +4145,10 @@ var TASK_ICON_MAP = {
   '🎓':'user','🧠':'user','🔮':'ball','🥇':'trophy','🥈':'trophy','🥉':'trophy','🏅':'trophy',
   '🎮':'cards','🚀':'flame','💪':'flame','✅':'clipboard','✔':'clipboard','🕐':'bell',
   '📅':'clipboard','📆':'clipboard','🗓':'clipboard','💰':'store','💯':'trophy','🗳':'cards',
-  '🤝':'duel','🛡':'cards','❌':'exit','✍':'clipboard'
+  '🤝':'duel','🛡':'cards','❌':'exit','✍':'clipboard',
+  '🧤':'glove','🥾':'boot','👟':'boot','🦶':'boot','🟨':'refcard','🟥':'refcard',
+  '🏟':'stadium','🏟️':'stadium','🎖':'medal','🏅':'medal','📋':'tactics','🗒':'tactics',
+  '⛳':'stadium','🚩':'refcard','⚽️':'ball'
 };
 function taskIconSvg_(emoji) {
   return icon_(TASK_ICON_MAP[String(emoji || '').trim()] || 'clipboard', 'task-ico-svg');
@@ -4922,7 +4986,7 @@ function renderCardHtml(c, idx) {
 
         // ЗАДНЯЯ (рубашка)
         '<div class="card-face card-back">' +
-          '<div class="card-back-pattern">⚽</div>' +
+          '<div class="card-back-pattern">' + icon_('ball', 'card-back-ico') + '</div>' +
           '<div class="card-back-label">PACK</div>' +
         '</div>' +
 
@@ -4956,6 +5020,38 @@ function closeBoxModal() {
   if (m) m.remove();
   SHOP_STATE.opening = false;
   if (SHOP_STATE.data) renderShopContent();
+}
+
+/* Прямоугольная карточка коллекции: фото · рейтинг · страна · клуб · позиция */
+function renderCollRowHtml(c) {
+  var rar = RARITY[c.rarity] || RARITY.common;
+  var flag = COUNTRY_EMOJI[c.countryCode] || (c.countryCode && String(c.countryCode).length === 2
+    ? String.fromCodePoint(...[...String(c.countryCode).toUpperCase()].map(function(ch){ return 127397 + ch.charCodeAt(0); }))
+    : '🌍');
+  var initials = (c.name || '?').trim().split(/\s+/).map(function (s) { return s[0]; }).slice(0, 2).join('');
+  var isCoach = c.cardKind === 'coach' || c.position === 'ТРЕНЕР';
+  var photo = (c.imageUrl && !isCoach)
+    ? '<img src="' + escapeHtml(c.imageUrl) + '" alt="" loading="lazy" ' +
+      'onerror="this.parentNode.innerHTML=\'<span>' + escapeHtml(initials) + '</span>\'">'
+    : '<span>' + escapeHtml(initials) + '</span>';
+  var qty = (c.quantity > 1)
+    ? '<div class="cm-qty">×' + c.quantity + '</div>' +
+      '<button class="coll-sell-btn" data-card-id="' + c.cardId + '" data-card-name="' +
+        escapeHtml(c.name) + '">Продать · +' + sellPriceLocal_(c) + ' XP</button>'
+    : '<div class="cr-rar" style="color:' + rar.color + '">' + rar.label + '</div>';
+  return '' +
+    '<div class="coll-row" style="--rar:' + rar.color + '">' +
+      '<div class="cr-photo">' + photo + '</div>' +
+      '<div class="cr-main">' +
+        '<div class="cr-top">' +
+          '<span class="cr-ovr">' + (c.ovr != null ? c.ovr : '—') + '</span>' +
+          '<span class="cr-pos">' + escapeHtml(isCoach ? 'ТРЕНЕР' : (c.position || '')) + '</span>' +
+          '<span class="cr-name">' + escapeHtml(c.name || '') + '</span>' +
+        '</div>' +
+        '<div class="cr-meta">' + flag + ' ' + escapeHtml(c.club || '') + '</div>' +
+      '</div>' +
+      '<div class="cr-side">' + qty + '</div>' +
+    '</div>';
 }
 
 function openCollection() {
@@ -5024,16 +5120,7 @@ if (hasAny) {
   } else {
     html += '<div class="coll-grid coll-grid-cards">';
     cards.forEach(function (c, i) {
-      html +=
-        '<div class="coll-card-cell">' +
-          renderCardHtml(c, i) +
-          (c.quantity > 1
-            ? '<div class="cm-qty">×' + c.quantity + '</div>' +
-              '<button class="coll-sell-btn" data-card-id="' + c.cardId + '" data-card-name="' +
-                escapeHtml(c.name) + '">Продать · +' +
-                sellPriceLocal_(c) + ' XP</button>'
-            : '') +
-        '</div>';
+      html += renderCollRowHtml(c);
     });
     html += '</div>';
   }
