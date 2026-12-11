@@ -20,15 +20,13 @@
 //  приложение работает как раньше.
 // ============================================================
 
-window.TT_FCM_CONFIG = null;
-// Пример:
-// window.TT_FCM_CONFIG = {
-//   apiKey: "AIza...",
-//   authDomain: "tretiy-taim.firebaseapp.com",
-//   projectId: "tretiy-taim",
-//   storageBucket: "tretiy-taim.appspot.com",
-//   messagingSenderId: "1234567890",
-//   appId: "1:1234567890:web:abc..."
-// };
+window.TT_FCM_CONFIG = {
+  apiKey: "AIzaSyDA4OYki1VGIPHauZ-mtHPymCdE65ZX7TI",
+  authDomain: "tretiy-taim.firebaseapp.com",
+  projectId: "tretiy-taim",
+  storageBucket: "tretiy-taim.firebasestorage.app",
+  messagingSenderId: "113376518728",
+  appId: "1:113376518728:web:5379161d4f527bebd6ae7d"
+};
 
 window.TT_FCM_VAPID = null; // публичный VAPID-ключ (строка B...)
