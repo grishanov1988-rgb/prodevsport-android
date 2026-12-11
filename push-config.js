@@ -20,7 +20,12 @@
 //  приложение работает как раньше.
 // ============================================================
 
-window.TT_FCM_CONFIG = {
+// Кладём конфиг в window (страница) ИЛИ self (service worker) —
+// иначе importScripts внутри SW падает с "window is not defined"
+// и весь firebase-messaging-sw.js не регистрируется.
+var TT_GLOBAL = (typeof window !== 'undefined') ? window : self;
+
+TT_GLOBAL.TT_FCM_CONFIG = {
   apiKey: "AIzaSyDA4OYki1VGIPHauZ-mtHPymCdE65ZX7TI",
   authDomain: "tretiy-taim.firebaseapp.com",
   projectId: "tretiy-taim",
@@ -29,4 +34,4 @@ window.TT_FCM_CONFIG = {
   appId: "1:113376518728:web:5379161d4f527bebd6ae7d"
 };
 
-window.TT_FCM_VAPID = "BHEikigU6fIolcl8_YMjO_c610skaO16AWDPPdRPs9p-C5lYDyNif6C2owzi10HQZWlmA-Z81-xVaTo61D5V9Ek";
+TT_GLOBAL.TT_FCM_VAPID = "BHEikigU6fIolcl8_YMjO_c610skaO16AWDPPdRPs9p-C5lYDyNif6C2owzi10HQZWlmA-Z81-xVaTo61D5V9Ek";

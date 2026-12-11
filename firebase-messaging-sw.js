@@ -5,8 +5,11 @@ importScripts('vendor/firebase-app-compat.js');
 importScripts('vendor/firebase-messaging-compat.js');
 importScripts('push-config.js');
 
-if (self.TT_FCM_CONFIG && self.TT_FCM_CONFIG.apiKey) {
-  firebase.initializeApp(self.TT_FCM_CONFIG);
+var TT_CFG = (typeof self !== 'undefined' && self.TT_FCM_CONFIG) ? self.TT_FCM_CONFIG
+  : (typeof TT_GLOBAL !== 'undefined' ? TT_GLOBAL.TT_FCM_CONFIG : null);
+
+if (TT_CFG && TT_CFG.apiKey) {
+  firebase.initializeApp(TT_CFG);
   var messaging = firebase.messaging();
   messaging.onBackgroundMessage(function (payload) {
     var n = payload.notification || {};
