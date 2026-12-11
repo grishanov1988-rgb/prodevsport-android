@@ -7735,6 +7735,10 @@ function onPushRowTap() {
       network: 'Нет сети'
     }[st] || 'Неизвестный статус: ' + st;
     if (!st) msg = 'Приложение обновляется — закрой и открой заново через минуту';
+    if (typeof st === 'string' && st.indexOf('|') > -1) {
+      var parts = st.split('|');
+      msg = 'Сбой [' + parts[0] + ']: ' + parts.slice(1).join('|');
+    }
     showToast(msg, st === 'ok' ? 'success' : 'error');
     var el = document.getElementById('pf-push-status');
     if (el) { el.textContent = pushStatusText_(); el.className = 'pf-push-status ' + pushStatusClass_(); }
